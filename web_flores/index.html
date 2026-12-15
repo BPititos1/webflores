@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El mundo de las flores</title>
+<style>
+* {box-sizing:border-box;}
+body {
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff8fa;
+ color:#51434a;
+}
+header {
+ background:#e9b9ce;
+ padding:22px;
+ text-align:center;
+}
+header h1 {margin:0;color:#fff;}
+nav {
+ background:#f6dce7;
+ padding:15px;
+ text-align:center;
+}
+nav a {
+ color:#744b60;
+ text-decoration:none;
+ margin:15px;
+ font-weight:bold;
+}
+nav a:hover {color:#c45c88;}
+.hero {
+ text-align:center;
+ padding:65px 20px;
+ background:#fceaf1;
+}
+.hero h2 {font-size:35px;color:#bd668b;}
+.hero p {font-size:18px;}
+button {
+ background:#c77d9e;
+ color:white;
+ border:0;
+ padding:12px 22px;
+ border-radius:20px;
+ cursor:pointer;
+}
+.carrusel {
+ max-width:750px;
+ margin:40px auto;
+ padding:25px;
+ text-align:center;
+ background:white;
+ border-radius:18px;
+ box-shadow:0 3px 12px #ead5df;
+}
+.carrusel img {
+ width:100%;
+ height:300px;
+ object-fit:cover;
+ border-radius:12px;
+}
+.carrusel h3 {color:#bd668b;}
+.botones {margin:15px;}
+footer {
+ background:#e9b9ce;
+ text-align:center;
+ padding:20px;
+ margin-top:40px;
+ color:#694657;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌸 El mundo de las flores 🌸</h1>
+<p>Descubre la belleza y variedad de la naturaleza</p>
+</header>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="flores.html">Tipos de flores</a>
+<a href="cuidados.html">Cuidados</a>
+</nav>
+
+<section class="hero">
+<h2>Bienvenidos al jardín</h2>
+<p>Las flores llenan nuestro mundo de colores,
+aromas y belleza. ¡Descubre todo sobre ellas!</p>
+</section>
+
+<section class="carrusel">
+<h2>🌷 Descubre diferentes flores</h2>
+
+<img id="imagen" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900"
+alt="Flores de colores">
+
+<h3 id="nombre">Tulipanes</h3>
+<p id="descripcion">
+Los tulipanes son flores elegantes que destacan
+por sus diferentes colores y formas.
+</p>
+
+<div class="botones">
+<button onclick="anterior()">❮ Anterior</button>
+<button onclick="siguiente()">Siguiente ❯</button>
+</div>
+</section>
+
+<footer>
+<p>🌸 El mundo de las flores | 2026 🌸</p>
+</footer>
+
+<script>
+const flores = [
+{
+ nombre:"Tulipanes",
+ descripcion:"Los tulipanes son flores elegantes que destacan por sus diferentes colores y formas.",
+ imagen:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900"
+},
+{
+ nombre:"Rosas",
+ descripcion:"Las rosas son flores muy conocidas por su belleza y su agradable aroma.",
+ imagen:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=900"
+},
+{
+ nombre:"Girasoles",
+ descripcion:"Los girasoles son flores grandes y amarillas que se orientan hacia la luz solar.",
+ imagen:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900"
+},
+{
+ nombre:"Margaritas",
+ descripcion:"Las margaritas son flores sencillas, generalmente blancas, con un centro amarillo.",
+ imagen:"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=900"
+}
+];
+
+let actual = 0;
+
+function mostrarFlor() {
+ document.getElementById("imagen").src=flores[actual].imagen;
+ document.getElementById("nombre").textContent=flores[actual].nombre;
+ document.getElementById("descripcion").textContent=flores[actual].descripcion;
+}
+
+function siguiente() {
+ actual=(actual+1)%flores.length;
+ mostrarFlor();
+}
+
+function anterior() {
+ actual=(actual-1+flores.length)%flores.length;
+ mostrarFlor();
+}
+</script>
+
+</body>
+</html>
